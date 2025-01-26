@@ -88,7 +88,9 @@ Wenn die Spannung zwischen 0V (Magnetschalter deaktiviert) und +3.3V (Magnetscha
 ### Vorbereitung
 Zuerst solltest du natürlich die Kittyflap komplett stromlos schalten.  
 Den [Step Down](https://www.amazon.de/dp/B07YWLCTLK) Regler auf genau 3.3V Ausgansspannung einstellen. Dazu auf der Eingangsseite entweder über ein Labornetzteil mit +12V versorgen oder alternativ mit dem Schaltnetzteil der Kittyflap entsprechend verdrahten - dieses liefert ebenfalls 12V.  
-Dann die Spannung der Ausgangsseite mit einem Multimeter beobachten und den Regler über das Poti (siehe Bild) auf 3.3V einstellen.
+Dann die Spannung der Ausgangsseite mit einem Multimeter beobachten und den Regler über das Poti (siehe Bild) auf 3.3V einstellen.  
+Dieser Regler stellt die Versorgungsspannung für die Relais-Module bereit.
+> ⚠️ **WICHTIG:** Die GPIO Pins liefern zwar ebenfalls eine Spannung von 3.3V, können aber nur einen sehr kleinen Strom treiben. Dieser würde niemals für die Versorgung der Relais-Boards ausreichen! Die GPIO Ausgänge wären sofort hinüber, wenn du das versuchen würdest. Daher der kleine Umweg über den separaten 3.3V Regler hier.
 
 <table>
 <tr>
@@ -102,11 +104,37 @@ Dann die Spannung der Ausgangsseite mit einem Multimeter beobachten und den Regl
 </table>
 
 ### Der Umbau
+
+#### 1. Step Down Regler Versorgungsspannung
 <table>
 <tr><b>Die Eingangsseite Step Down Regler mit den +12V von der DC Hohlstecker-Buchse versorgen:</b></tr>
 <tr>
 <td width="100%">
 <a target="_blank" href="https://github.com/user-attachments/assets/cea5ea12-ffe3-4eef-8f1f-1e52834590d6"><img src="https://github.com/user-attachments/assets/cea5ea12-ffe3-4eef-8f1f-1e52834590d6" width="400" border="10"/></a>
+</td>
+</tr>
+</table>
+
+#### 2. Anschlussschema
+
+Nach folgendem Schema die Baugruppen verdrahten. Entweder du nimmst dir wie ich eine kleine Lochrasterplatine zur Hilfe (siehe Foto unten) oder du verdrahtest die Signale direkt miteinander.
+Die einzelnen Module finden gut Platz in den leeren Kammern auf der Unterseite der Kittyflap.
+
+| **Signal In**                   | **Signal Out**                                                                                                                                              |
+|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Kittyflap.Board.+12V`          | `DCDCStepDown.IN+`, `RelaisBoard.MagLock1.COM`, `RelaisBoard.MagLock2.COM`                                                                                  |
+| `Kittyflap.Board.GND`           | `DCDCStepDown.IN-`, `DCDCStepDown.OUT-` `RelaisBoard.MagLock1.GND`, `RelaisBoard.MagLock2.GND`, `Kittyflap.Magnet.Außen.GND`, `Kittyflap.Magnet.Innen.GND`  |
+| `DCDCStepDown.OUT+`             | `RelaisBoard.MagLock1.VCC`, `RelaisBoard.MagLock2.VCC`                                                                                                      |
+| `Kittyflap.Board.GPIO.MagLock1` | `RelaisBoard.MagLock1.IN`                                                                                                                                   |
+| `Kittyflap.Board.GPIO.MagLock2` | `RelaisBoard.MagLock2.IN`                                                                                                                                   |
+| `RelaisBoard.MagLock1.NO`       | `Kittyflap.Magnet.Außen.+12V`                                                                                                                               |
+| `RelaisBoard.MagLock2.NO`       | `Kittyflap.Magnet.Innen.+12V`                                                                                                                               |
+
+<table>
+<tr><b>Übersicht der gesamten Verkabelung:</b></tr>
+<tr>
+<td width="100%">
+<a target="_blank" href="https://github.com/user-attachments/assets/49f6ad47-d547-434c-998e-03d552dc1892"><img src="https://github.com/user-attachments/assets/49f6ad47-d547-434c-998e-03d552dc1892" width="400" border="10"/></a>
 </td>
 </tr>
 </table>
