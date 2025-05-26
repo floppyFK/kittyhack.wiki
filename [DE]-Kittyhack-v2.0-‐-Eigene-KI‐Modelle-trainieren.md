@@ -14,6 +14,7 @@ Ab Version 2.0 kannst du ein **eigenes KI-Modell trainieren**, das exakt auf dei
 - [Label Studio installieren](#label-studio-installieren)
 - [Bilder vorbereiten](#bilder-vorbereiten)
 - [Label Studio verwenden](#label-studio-verwenden)
+- [Die Bedeutung von Negativbeispielen](#die-bedeutung-von-negativbeispielen)
 - [Ein neues KI-Modell generieren](#ein-neues-ki-modell-generieren)
 - [Das neue KI-Modell anwenden](#das-neue-ki-modell-anwenden)
 - [Das KI-Modell nachtrainieren und verbessern](#das-ki-modell-nachtrainieren-und-verbessern)
@@ -139,6 +140,29 @@ Sobald Label Studio installiert ist:
 12. Nach dem Labeln: Gehe im Projekt auf **„Export“** und wähle den Typ `YOLO with Images` aus  
     ![img](https://github.com/user-attachments/assets/d869bcd4-2af2-49aa-9081-0215956be6ce)
 13. Wenn Label Studio auf der Kittyflap lief: Beende es über den **„KI-Training“**-Tab, um Ressourcen zu sparen
+
+---
+
+## Die Bedeutung von Negativbeispielen
+
+Um ein effektives KI-Modell zu trainieren, ist es entscheidend, **Negativbeispiele** in deinen Datensatz aufzunehmen.  
+**Negativbeispiele** sind Bilder, auf denen **keines deiner Objekte von Interesse** (weder deine Katze noch Beute) zu sehen ist.
+
+**Warum sind Negativbeispiele wichtig?**  
+Durch das Einbeziehen von Negativbeispielen lernt die KI, relevante Objekte (deine Katze und Beute) von Hintergrund oder anderem irrelevanten Inhalt zu unterscheiden.  
+Idealerweise sollten **etwa 50 % deines Datensatzes Negativbeispiele** sein. So lernt das Modell, was „normal“ ist und ignoriert werden soll.
+
+Es ist sehr hilfreich, Bilder mit typischen anderen Objekten oder Personen einzubeziehen, die im Sichtfeld der Kamera erscheinen könnten.  
+Ebenso ist es sinnvoll, Bilder mit anderen Tieren oder Objekten aus deiner Umgebung (z. B. Vögel, Hunde, Spielzeug) aufzunehmen, die **nicht als deine Katze oder Beute erkannt werden sollen**. Achte nur darauf, dass du sie **nicht** labelst!  
+> ⚠️ **Die einzigen Labels, die in deinem Modell existieren dürfen, sind das `prey`-Label (bzw. `Beute`-Label) und das/die Label(s) für deine Katze(n)!**
+
+**So labelst du Negativbeispiele in Label Studio:**  
+- Für Negativbeispiele (Bilder ohne deine Katze oder Beute) **zeichne keine Bounding Boxes**.
+- Du musst diese Bilder aber trotzdem in Label Studio verarbeiten, indem du auf den **„Submit“**-Button klickst.  
+  Wenn du diesen Schritt überspringst, werden diese Bilder **nicht** in den exportierten Datensatz aufgenommen und dein Modell lernt nicht daraus.
+
+> 📌 **Tipp:**  
+> Achte immer darauf, Negativbeispiele einzubeziehen und korrekt zu verarbeiten. Das verbessert die Genauigkeit deines Modells erheblich und reduziert Fehl-Erkennungen. Immer wenn du eine Fehl-Erkennung in deinem aktuellen Modell bemerkst, füge diese Bilder deinem Datensatz hinzu und trainiere das Modell erneut, damit es gewünschte Objekte besser von irrelevanten Inhalten unterscheiden kann.
 
 ---
 

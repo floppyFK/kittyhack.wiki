@@ -14,6 +14,7 @@ Starting with version 2.0, you can **train your own AI model** that is tailored 
 - [Installing Label Studio](#installing-label-studio)
 - [Preparing images](#preparing-images)
 - [Using Label Studio](#using-label-studio)
+- [The Importance of Negative Samples](#the-importance-of-negative-samples)
 - [Generating a new AI model](#generating-a-new-ai-model)
 - [Applying the new AI model](#applying-the-new-ai-model)
 - [Retraining and improving the AI model](#retraining-and-improving-the-ai-model)
@@ -139,6 +140,29 @@ Once Label Studio is installed:
 12. After labeling: In the project, go to **"Export"** and select the type `YOLO with Images`  
     ![img](https://github.com/user-attachments/assets/d869bcd4-2af2-49aa-9081-0215956be6ce)
 13. If Label Studio was running on the Kittyflap: Stop it via the **"AI Training"** tab to save resources
+
+---
+
+## The Importance of Negative Samples
+
+To train an effective AI model, it is crucial to include **negative samples** in your dataset.  
+**Negative samples** are images where **none of your objects of interest** (neither your cat nor prey) appear.
+
+**Why are negative samples important?**  
+Including negative samples helps the AI learn to distinguish between relevant objects (your cat and prey) and the background or other irrelevant content.  
+Ideally, **about 50% of your dataset should be negative samples**. This teaches the model what is "normal" and should be ignored.
+
+It is very helpful to include images with typical other objects or people that may appear in the camera’s field of view.  
+It is also helpful to include images with other animals or objects that might appear in your environment (e.g., birds, dogs, toys), but **should not be detected** as your cat or prey. Just make sure, that you do **not** label them!  
+> ⚠️ **The only labels that may exist in your model are the `prey` label and the label(s) for your cat(s)!**
+
+**How to label negative samples in Label Studio:**  
+- For negative samples (images without your cat or prey), **do not draw any bounding boxes**.
+- However, you must still process these images in Label Studio by clicking the **"Submit"** button.  
+  If you skip this step, these images will **not** be included in the exported dataset and your model will not learn from them.
+
+> 📌 **Tip:**  
+> Always make sure to include and properly process negative samples. This will significantly improve your model's accuracy and reduce false detections. Whenever you notice a false detection in your current model, add these images to your dataset and retrain the model, so it can better distinguish between desired objects and irrelevant content in the future.
 
 ---
 
