@@ -122,8 +122,8 @@ Sobald Label Studio installiert ist:
 7. Entferne die Beispiel-Labels `Airplane` und `Car` über das rote **„X“**  
 8. **Wichtigster Schritt:**  
    Lege eigene Labels an – eines für die Beute und je eines für deine Katze(n):  
-   - Das Label für Beute **muss** `Beute` oder alternativ `Prey` heißen – sonst funktioniert die spätere Erkennung nicht!
-   - Für deine Katze solltest du **exakt** denselben Namen verwenden, den du im Kittyhack-Webinterface vergeben hast
+   - ❗ Das Label für Beute **muss** `Beute` oder alternativ `Prey` heißen – sonst funktioniert die spätere Erkennung nicht!
+   - ❗ Für deine Katze **musst** du **exakt** denselben Namen verwenden, den du im Kittyhack-Webinterface vergeben hast, sonst werden später keine Events protokolliert!
    - Die Labels werden später genau so in den ausgewerteten Kamerabildern angezeigt, wie du sie hier schreibst
    - Trage jedes Label in eine eigene Zeile ein  
    - Füge die vorbereiteten Labels mit einem Klick auf **„Add“** hinzu

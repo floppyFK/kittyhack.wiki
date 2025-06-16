@@ -122,8 +122,8 @@ Once Label Studio is installed:
 7. Remove the example labels `Airplane` and `Car` using the red **"X"**  
 8. **Most important step:**  
    Add your own labels – one for prey and one for each of your cats:  
-   - The label for prey **must** be `Beute` or alternatively `Prey` – otherwise detection will not work later!
-   - For your cat, you should use **exactly** the same name as you assigned in the Kittyhack web interface
+   - ❗ The label for prey **must** be `Beute` or alternatively `Prey` – otherwise detection will not work later!
+   - ❗ For your cat, you **must** use **exactly** the same name as you assigned in the Kittyhack web interface, otherwise no events will be logged later!
    - The labels will later be displayed in the analyzed camera images exactly as you write them here
    - Enter each label on a separate line  
    - Add the prepared labels by clicking **"Add"**
